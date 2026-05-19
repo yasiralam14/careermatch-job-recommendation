@@ -147,6 +147,28 @@ python3 scripts/run_pipeline.py --sample-size 1000 --num-students 80
 
 The project still writes local run logs to `artifacts/runs.jsonl` regardless of W&B availability.
 
+## Publish To GitHub
+
+This repo intentionally ignores raw CSVs, processed datasets, model binaries, local artifacts, W&B logs, and `.env` files.
+
+After authenticating the GitHub CLI:
+
+```bash
+gh auth login -h github.com
+```
+
+Create and push a public repo:
+
+```bash
+bash scripts/publish_github.sh careermatch-job-recommendation public
+```
+
+For a private repo:
+
+```bash
+bash scripts/publish_github.sh careermatch-job-recommendation private
+```
+
 ## Responsible AI Notes
 
 Sensitive attributes are not used as ranking features. The included fairness check reports exposure across synthetic major proxy groups for debugging and model-card documentation. It is not a substitute for a production protected-class audit.
