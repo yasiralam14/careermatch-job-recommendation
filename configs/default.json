@@ -1,0 +1,40 @@
+{
+  "project_name": "CareerMatch",
+  "random_seed": 42,
+  "sample_size": 1000,
+  "num_students": 80,
+  "interactions_per_student": 40,
+  "retrieval_top_k": 100,
+  "ranking_top_k": 20,
+  "embedding": {
+    "backend": "hashing",
+    "dimension": 384,
+    "sentence_transformer_model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "ranker": {
+    "learning_rate": 0.08,
+    "epochs": 350,
+    "l2": 0.01
+  },
+  "tracking": {
+    "local": true,
+    "mlflow": false,
+    "wandb": {
+      "enabled": true,
+      "project": "careermatch",
+      "entity": "",
+      "mode": "online",
+      "tags": [
+        "portfolio",
+        "job-recommendation",
+        "ranking"
+      ]
+    }
+  },
+  "paths": {
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "models_dir": "models",
+    "artifacts_dir": "artifacts"
+  }
+}
